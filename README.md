@@ -16,7 +16,7 @@ Acute malnutrition affects 45 million children worldwide, yet frontline health w
 
 A 3-node agentic pipeline:
 
-1. **`vision_screen`** — Claude Vision (claude-sonnet-4-6) analyzes the uploaded arm photo, reads the MUAC tape measurement in cm and color zone (red/yellow/green), or estimates nutritional status from visual cues if no tape is visible.
+1. **`vision_screen`** — Gemini Vision (gemini-2.5-flash) analyzes the uploaded arm photo, reads the MUAC tape measurement in cm and color zone (red/yellow/green), or estimates nutritional status from visual cues if no tape is visible.
 
 2. **`risk_reasoner`** — Compares the reading against WHO-derived thresholds (grounded in `.agents/skills/who-muac-grounding/reference.md`), classifies as SAM / MAM / Normal, and returns a confidence score.
 
@@ -38,14 +38,22 @@ Adult thresholds (pregnant/lactating): SAM < 19.0 cm, MAM < 22.0 cm.
 
 ## Tech Stack
 
-- **Flask** (Python backend)
-- **Claude Vision API** (claude-sonnet-4-6) — Anthropic
+- **Kaggle Notebook** (execution environment)
+- **Google Gemini Vision API** (gemini-2.5-flash) — free tier
+- **Gradio** (interactive web UI with public share link)
 - **Agent Skills** (WHO MUAC grounding reference)
-- **Vanilla JS + HTML** (frontend)
 
 ---
 
-## Setup
+## Setup (Kaggle)
+
+1. Open `muac_kaggle.ipynb` on Kaggle
+2. Add your Gemini API key via **Add-ons → Secrets → GEMINI_API_KEY**
+3. Enable **Internet** in Settings
+4. Click **Run All**
+5. Use the `gradio.live` link that appears at the bottom
+
+## Setup (Local)
 
 ```bash
 pip install -r requirements.txt
@@ -53,7 +61,7 @@ pip install -r requirements.txt
 
 Create a `.env` file:
 ```
-ANTHROPIC_API_KEY=your_key_here
+GEMINI_API_KEY=your_key_here
 ```
 
 Run:
